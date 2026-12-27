@@ -1,0 +1,64 @@
+# Builds and deploys www.shumatech.com to GitHub Pages.
+#
+# Runs on every push to main, once a day (to refresh stars, forks, releases
+# and languages from GitHub), and on demand from the Actions tab.
+#
+# Requires Settings → Pages → Build and deployment → Source: "GitHub Actions".
+
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 7 * * *" # daily, 07:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write # only for the keep-alive step below
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch GitHub data
+        run: python3 tools/fetch_github_data.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  # GitHub disables scheduled workflows in a repo with no activity for 60
+  # days. Re-enabling the workflow through the API resets that timer, so the
+  # daily refresh keeps running even when the site itself isn't changing.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reset the inactivity timer
+        run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/pages.yml/enable"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

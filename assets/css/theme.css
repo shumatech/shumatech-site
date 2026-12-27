@@ -1,0 +1,101 @@
+/*
+ * Color schemes.
+ *
+ * Every color the site uses is a variable defined here; site.css never uses a
+ * literal color. To change the look, either edit the values in :root, or pick
+ * one of the presets below by setting data-theme on <html> in index.html and
+ * 404.html, e.g. <html lang="en" data-theme="phosphor">.
+ *
+ * To make a new preset, copy one of the [data-theme] blocks, rename it and
+ * change the values. Only the variables you override need to be listed.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Page and surfaces */
+  --bg:             #0b0f14;  /* page background */
+  --surface:        #121821;  /* cards */
+  --surface-sunken: #070a0e;  /* card media wells behind screenshots */
+  --border:         #1f2935;  /* card outlines, dividers */
+  --border-strong:  #2a3644;  /* chip outlines, dashed "more" card */
+
+  /* Text */
+  --text:           #e6edf3;  /* headings and body */
+  --text-muted:     #9aa7b4;  /* descriptions, metadata */
+
+  /* Accent: buttons, highlights, active filter, links on hover */
+  --accent:         #f5a524;
+  --accent-hover:   #ffb947;
+  --on-accent:      #0b0f14;  /* text drawn on top of --accent */
+
+  /* Status */
+  --success:        #7ee787;  /* "New" badge */
+  --success-border: #2c4a33;
+
+  /* Screenshot lightbox: dimmed backdrop and the text drawn on it */
+  --overlay:        rgb(3 5 8 / 0.88);
+  --overlay-text:   #e6edf3;
+
+  /* Terminal panels (cards that show console output instead of a screenshot) */
+  --term-bg:        #070a0e;
+  --term-text:      #8b98a5;
+  --term-cmd:       #e6edf3;
+  --term-prompt:    var(--accent);
+  --term-ok:        #7ee787;
+}
+
+/* Cool teal variant */
+[data-theme="ocean"] {
+  --bg:             #0a1116;
+  --surface:        #101b22;
+  --surface-sunken: #061015;
+  --term-bg:        #061015;
+  --border:         #1b2c36;
+  --border-strong:  #27404d;
+  --accent:         #5eead4;
+  --accent-hover:   #8cf3e2;
+  --on-accent:      #062a26;
+}
+
+/* Green-screen terminal */
+[data-theme="phosphor"] {
+  --bg:             #050805;
+  --surface:        #0b120c;
+  --surface-sunken: #020402;
+  --border:         #18261a;
+  --border-strong:  #234027;
+  --text:           #d9f7dc;
+  --text-muted:     #8fb894;
+  --term-bg:        #020402;
+  --term-text:      #7aa680;
+  --term-cmd:       #d9f7dc;
+  --term-ok:        #4ade80;
+  --accent:         #4ade80;
+  --accent-hover:   #86efac;
+  --on-accent:      #04140a;
+}
+
+/* Light mode */
+[data-theme="paper"] {
+  color-scheme: light;
+  --bg:             #f6f5f1;
+  --surface:        #ffffff;
+  --surface-sunken: #ebe8df;
+  --border:         #e2dfd6;
+  --border-strong:  #c9c5b9;
+  --text:           #15171c;
+  --text-muted:     #4a4d55;
+  --accent:         #b45309;
+  --accent-hover:   #92400e;
+  --on-accent:      #ffffff;
+  --success:        #15803d;
+  --success-border: #bbe5c8;
+  --term-bg:        #15171c;
+  --term-text:      #9aa0ab;
+  --term-cmd:       #f6f5f1;
+  --term-ok:        #86efac;
+  --term-prompt:    #f59e0b;
+  --overlay:        rgb(21 23 28 / 0.85);
+  --overlay-text:   #f6f5f1;
+}

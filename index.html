@@ -1,70 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>ShumaTech — Site Offline</title>
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
-  body {
-    display: flex;
-    flex-direction: column;
-    background: #eff1f7;
-    color: #494949;
-    font: 16px/1.6 "Lucida Grande", Verdana, "DejaVu Sans", sans-serif;
-  }
-  header {
-    background: linear-gradient(#487fae, #336a97);
-    padding: 1.5rem 1rem;
-    text-align: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
-  }
-  header img { max-width: 100%; height: auto; display: inline-block; }
-  main {
-    flex: 1;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 3rem 1rem;
-  }
-  .card {
-    max-width: 36rem;
-    width: 100%;
-    background: #fff;
-    border: 1px solid #dfe4ef;
-    border-radius: 6px;
-    padding: 2rem 2.25rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
-  }
-  h1 {
-    margin: 0 0 .75rem;
-    font-size: 1.5rem;
-    color: #336a97;
-    font-weight: normal;
-  }
-  p { margin: 0 0 1rem; }
-  p:last-child { margin-bottom: 0; }
-  footer {
-    text-align: center;
-    font-size: .8rem;
-    color: #898989;
-    padding: 1rem;
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShumaTech — open-source projects by Scott Shumate</title>
+  <meta name="description" content="Open-source tools for microcontrollers, music and Linux by Scott Shumate: BOSSA, sap, WiiM Play, GoROM, evjs and more.">
+  <link rel="canonical" href="https://www.shumatech.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ShumaTech — open-source projects">
+  <meta property="og:description" content="Open-source tools for microcontrollers, music and Linux by Scott Shumate.">
+  <meta property="og:url" content="https://www.shumatech.com/">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+  <link rel="preload" href="/projects.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-<header>
-  <img src="/logo.png" width="276" height="64" alt="ShumaTech">
-</header>
-<main>
-  <div class="card">
-    <h1>This site is offline</h1>
-    <p>The ShumaTech website is currently unavailable.</p>
-    <p>Thank you for your patience.</p>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+
+  <div class="container">
+    <header class="site-header">
+      <a class="brand display" href="/" aria-label="ShumaTech home">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M11 7V3M17 7V3M11 25v-4M17 25v-4M7 11H3M7 17H3M25 11h-4M25 17h-4"/></svg>
+        ShumaTech
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/shumatech">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="prompt mono" aria-hidden="true">~/shumatech $ ls projects/</p>
+        <h1 id="hero-title" class="display">Open-source tools for microcontrollers, music and Linux.</h1>
+        <p class="lede">I'm Scott Shumate. These are the projects I've built and maintain on GitHub — from flash programmers to terminal music players.</p>
+        <div class="hero-meta">
+          <ul id="stats" class="stats mono" aria-label="Summary"></ul>
+          <div id="languages" class="langs"></div>
+        </div>
+      </section>
+
+      <section id="projects" aria-label="Projects">
+        <div id="filters" class="filters" role="group" aria-label="Filter projects by category" hidden></div>
+        <p id="filter-status" class="visually-hidden" role="status" aria-live="polite"></p>
+        <div id="projects-grid" class="grid" aria-busy="true">
+          <noscript><p class="empty">This list needs JavaScript. You can browse the projects at <a href="https://github.com/shumatech">github.com/shumatech</a>.</p></noscript>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© <span id="year">2026</span> ShumaTech · Scott Shumate</span>
+      <a class="mono" href="https://github.com/shumatech">github.com/shumatech</a>
+    </footer>
   </div>
-</main>
-<footer>&copy; ShumaTech</footer>
 </body>
 </html>

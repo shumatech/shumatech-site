@@ -1,0 +1,68 @@
+{
+  "github": "shumatech",
+  "languageBar": "projects",
+  "languageColors": {
+    "C": "#a8b9cc"
+  },
+  "projects": [
+    {
+      "repo": "BOSSA",
+      "name": "BOSSA",
+      "description": "Flash programming utility for Atmel SAM ARM microcontrollers — an open-source replacement for SAM-BA.",
+      "tags": ["Embedded"],
+      "badge": "Featured",
+      "terminal": [
+        { "cmd": "bossac -e -w -v -b firmware.bin" },
+        "Erase flash",
+        "Done in 0.032 seconds",
+        "Write 34360 bytes to flash (537 pages)",
+        { "ok": "[====================] 100% (537/537 pages)" },
+        "Verify 34360 bytes of flash",
+        { "ok": "[====================] 100% (537/537 pages)" },
+        { "ok": "Verify successful" },
+        "Set boot flash true"
+      ]
+    },
+    {
+      "repo": "sap",
+      "name": "sap",
+      "description": "Keyboard-driven terminal music player and library manager with real album art and gapless playback.",
+      "tags": ["Audio", "Linux desktop"],
+      "badge": "New",
+      "image": {
+        "src": "/assets/screenshots/sap.webp",
+        "alt": "sap's library view in a terminal, showing artists, albums and album art"
+      }
+    },
+    {
+      "repo": "wiimplay",
+      "name": "WiiM Play",
+      "description": "GTK3 UPnP control point for WiiM music streamers, with tray icon, notifications and MPRIS support.",
+      "tags": ["Audio", "Linux desktop"],
+      "image": {
+        "src": "/assets/screenshots/wiimplay.webp",
+        "alt": "WiiM Play window showing the now-playing track, transport controls and play queue"
+      }
+    },
+    {
+      "repo": "gorom",
+      "name": "GoROM",
+      "description": "Emulator ROM manager: verify, fix and build ROM sets from DAT files, with a CLI and a cross-platform GUI.",
+      "tags": ["Retro gaming"],
+      "image": {
+        "src": "/assets/screenshots/gorom.webp",
+        "alt": "GoROM GUI checking a MAME ROM set, with machine and ROM statistics"
+      }
+    },
+    {
+      "repo": "evjs",
+      "name": "evjs",
+      "description": "Test, calibrate and auto-configure evdev joysticks on Linux, with calibrations kept in SQLite.",
+      "tags": ["Linux desktop", "Retro gaming"],
+      "image": {
+        "src": "/assets/screenshots/evjs.webp",
+        "alt": "evjstest terminal interface showing joystick axes, calibration values and buttons"
+      }
+    }
+  ]
+}
