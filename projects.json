@@ -24,6 +24,20 @@
       ]
     },
     {
+      "repo": "uct",
+      "name": "USB Cable Tester",
+      "description": "Handheld USB cable tester that checks every wire for opens and shorts and reads cable e-markers. Firmware, KiCad PCB and 3D-printed case.",
+      "license": "CC-BY-NC-SA-4.0",
+      "tags": ["Embedded"],
+      "badge": "New",
+      "release": false,
+      "image": {
+        "src": "/assets/screenshots/uct.webp",
+        "alt": "USB Cable Tester board and its touchscreen showing the cable summary, e-marker details and pin connections",
+        "position": "center"
+      }
+    },
+    {
       "repo": "sap",
       "name": "sap",
       "description": "Keyboard-driven terminal music player and library manager with real album art and gapless playback.",
